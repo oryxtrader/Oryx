@@ -1309,6 +1309,43 @@ ${useLivePrices ? "PRICE FALL" : "DIGIT FALL"}: ${percentage(falls,movementTotal
 
 })();
 </script>
+<script>
+// ORYX Settings Retention
+(function () {
+    const fields = [
+        "market",
+        "analysisType",
+        "dataPoints"
+    ];
 
+    fields.forEach(function (id) {
+        const field = document.getElementById(id);
+        if (!field) return;
+
+        const key = "oryx_" + id;
+
+        try {
+            const saved = localStorage.getItem(key);
+
+            if (saved !== null &&
+                Array.from(field.options).some(
+                    option => option.value === saved
+                )) {
+                field.value = saved;
+            }
+        } catch (error) {
+            console.warn("ORYX restore failed", error);
+        }
+
+        field.addEventListener("change", function () {
+            try {
+                localStorage.setItem(key, field.value);
+            } catch (error) {
+                console.warn("ORYX save failed", error);
+            }
+        });
+    });
+})();
+</script>
 </body>
 </html>
