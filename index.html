@@ -1201,7 +1201,7 @@ updatePriceDirection();
 const liveData = window.oryxGetLiveData?.();
 
 const useLivePrices =
-  liveData &&
+  document.getElementById("derivConnect")?.textContent.trim() === "DISCONNECT LIVE DATA" && liveData &&
   liveData.prices.length === total &&
   liveData.digits.length === total &&
   liveData.digits.every((d, i) => d === values[i]);
