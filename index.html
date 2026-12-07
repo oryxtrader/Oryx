@@ -1060,10 +1060,19 @@ updatePriceDirection();
       status.textContent = "CONNECTION ERROR";
     };
 
-    socket.onclose = function() {
-      status.textContent = "DISCONNECTED";
-      button.textContent = "CONNECT LIVE DERIV DATA";
-    };
+    
+socket.onclose = function(event) {
+    status.textContent =
+        "DISCONNECTED - Code: " + event.code +
+        " | Reason: " + (event.reason || "Not provided") +
+        " | Clean: " + event.wasClean;
+
+    button.textContent = "CONNECT LIVE DERIV DATA";
+};
+
+      
+      
+    
 
     button.textContent = "DISCONNECT LIVE DATA";
   }
