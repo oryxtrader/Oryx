@@ -378,6 +378,97 @@ button {
     font-size: 19px;
   }
 }
+
+/* ORYX PREMIUM DASHBOARD UPGRADE */
+
+.container {
+    max-width: 1400px;
+    padding: 16px;
+}
+
+header {
+    border-bottom: 1px solid #087f9c;
+    padding: 20px 10px;
+}
+
+h1 {
+    color: #e0faff;
+    letter-spacing: 1.5px;
+}
+
+.controls,
+.panel,
+.status-card,
+.analysis-card {
+    background: linear-gradient(145deg, #0b2030, #071522);
+    border: 1px solid #15516a;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 190, 220, 0.08);
+}
+
+select,
+input,
+.input-area {
+    background: #081a29;
+    border: 1px solid #23718b;
+    border-radius: 10px;
+}
+
+.run-button {
+    background: linear-gradient(135deg, #00c9dc, #087fbd);
+    color: #03131d;
+    font-weight: bold;
+    border-radius: 12px;
+    box-shadow: 0 0 16px rgba(0, 201, 220, 0.22);
+}
+
+.digit-card,
+.mini-card,
+.history-item {
+    background: #0b2030;
+    border: 1px solid #15516a;
+    border-radius: 12px;
+}
+
+.status-title,
+.mini-title {
+    color: #8bdbea;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 10px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .status-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .frequency-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+    }
+
+    .analysis-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .panel,
+    .analysis-card,
+    .status-card {
+        padding: 13px;
+    }
+
+    .run-button {
+        width: 100%;
+        min-height: 48px;
+    }
+}
 </style>
 </head>
 
