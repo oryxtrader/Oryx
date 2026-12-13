@@ -1166,7 +1166,10 @@ updatePriceDirection();
 
     
 socket.onclose = function(event) {
-    status.textContent =
+ if (heartbeatTimer) {
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+ }   status.textContent =
         "DISCONNECTED - Code: " + event.code +
         " | Reason: " + (event.reason || "Not provided") +
         " | Clean: " + event.wasClean;
