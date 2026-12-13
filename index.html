@@ -1079,12 +1079,24 @@ livePrices = [];
         style: "ticks",
         req_id: 1
       }));
+      if (heartbeatTimer) {
+    clearInterval(heartbeatTimer);
+}
+
+heartbeatTimer = setInterval(function() {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ ping: 1 }));
+    }
+}, 30000);
 
     };
 
     socket.onmessage = function(event) {
 
       const data = JSON.parse(event.data);
+      if (data.msg_type === "ping") {
+    return;
+      }
 
       if (data.error) {
         status.textContent =
