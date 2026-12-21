@@ -504,6 +504,7 @@ input,
     <select id="analysisType">
       <option>All Analysis</option>
       <option>Matches</option>
+      <option>Differs</option>
       <option>Over / Under</option>
       <option>Rise / Fall</option>
       <option>Odd / Even</option>
@@ -610,7 +611,10 @@ input,
     <h3>🎯 Matches</h3>
     <div id="matchesText">Waiting for data</div>
   </div>
-
+<div class="analysis-card">
+    <h3>🔀 Differs</h3>
+    <div id="differsText">Waiting for data...</div>
+</div>
   <div class="analysis-card">
     <h3>↕️ Over / Under</h3>
     <div id="overUnderText">Waiting for data</div>
@@ -836,6 +840,8 @@ for (let i = 1; i < digits.length; i++) {
 
   document.getElementById("matchesText").innerHTML =
 `<span class="badge">${matches} REPEATS</span><p>Counts identical consecutive last digits.</p>`;
+ document.getElementById("differsText").innerHTML =
+`<span class="badge">${differs} DIFFERENCES</span><p>Counts consecutive digits that are not identical.</p>`;
   const last = digits[digits.length - 1];
   const previous = digits[digits.length - 2];
 
