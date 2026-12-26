@@ -973,6 +973,10 @@ createFrequencyGrid();
 
   let socket = null;
   let heartbeatTimer = null;
+  let reconnectTimer = null;
+let reconnectAttempts = 0;
+let manualDisconnect = false;
+let connectionGeneration = 0;
   let liveDigits = [];
 
 let livePrices = [];
@@ -1053,7 +1057,29 @@ document.getElementById("direction").textContent = priceDirection;
 document.getElementById("summaryDirection").textContent =
   "✓ Price direction: " + priceDirection + ".";}
 
+function scheduleReconnect() {
+    if (manualDisconnect || reconnectTimer) return;
 
+    reconnectAttempts++;
+
+    const delay = Math.min(
+        1000 * Math.pow(2, reconnectAttempts - 1),
+        30000
+    );
+
+    status.textContent =
+        "CONNECTION LOST - RECONNECTING IN " +
+        Math.round(delay / 1000) + "s";
+
+    reconnectTimer = setTimeout(function() {
+        reconnectTimer = null;
+
+        if (!manualDisconnect) {
+            connectDeriv();
+        }
+    }, delay);
+}function connectDeriv() {
+  
   function connectDeriv() {  if (socket) {
       socket.close();
     }
